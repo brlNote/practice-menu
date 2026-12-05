@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>後川の練習メニュー</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --bg: #faf7f1;
+        --surface: #ffffff;
+        --surface-2: #f3eee4;
+        --ink: #26221c;
+        --ink-soft: #5d564a;
+        --line: #ddd5c4;
+        --rule: rgba(38, 34, 28, 0.055);
+        --accent: #c93325;
+        --accent-strong: #a8261a;
+        --accent-ink: #ffffff;
+        --accent-soft: #fbeae7;
+        --good: #1e7d4f;
+        --good-soft: #e2f2e8;
+        --shadow: 0 10px 28px rgba(60, 45, 20, 0.10);
+        --font-body: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", sans-serif;
+        --font-hand: "Yusei Magic", "Zen Kaku Gothic New", sans-serif;
+        --font-num: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #16140f;
+          --surface: #221f19;
+          --surface-2: #2b2720;
+          --ink: #f2ede1;
+          --ink-soft: #b3ab99;
+          --line: #453f33;
+          --rule: rgba(242, 237, 225, 0.05);
+          --accent: #ff6a55;
+          --accent-strong: #ff8570;
+          --accent-ink: #22100c;
+          --accent-soft: #3d2320;
+          --good: #5fce96;
+          --good-soft: #1e3329;
+          --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        color: var(--ink);
+        background:
+          repeating-linear-gradient(to bottom, transparent 0 35px, var(--rule) 35px 36px),
+          var(--bg);
+        line-height: 1.6;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 28px 18px 56px;
+      }
+
+      /* ---------- Intro ---------- */
+      .intro h1 {
+        font-family: var(--font-hand);
+        font-weight: 400;
+        font-size: clamp(1.9rem, 6vw, 2.9rem);
+        line-height: 1.25;
+        margin: 0 0 10px;
+        letter-spacing: 0.02em;
+      }
+      .intro h1 .marker {
+        color: var(--accent);
+        box-shadow: inset 0 -0.32em 0 var(--accent-soft);
+        padding: 0 0.08em;
+      }
+      .lead {
+        font-size: 1.02rem;
+        font-weight: 500;
+        margin: 0 0 18px;
+        max-width: 42em;
+      }
+      .lead strong { color: var(--accent); font-weight: 900; }
+
+      .legend {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px 16px;
+        box-shadow: var(--shadow);
+      }
+      .legend h2 {
+        font-size: 0.82rem;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        margin: 0 0 8px;
+        color: var(--ink-soft);
+      }
+      .legend ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 22px;
+      }
+      .legend li { font-size: 0.95rem; }
+      .legend .sym {
+        font-family: var(--font-hand);
+        font-size: 1.15rem;
+        color: var(--accent);
+        margin-right: 0.35em;
+      }
+      .legend .ex { color: var(--ink-soft); font-size: 0.88rem; }
+
+      .howto {
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 6px;
+        counter-reset: step;
+      }
+      .howto li {
+        font-size: 0.94rem;
+        color: var(--ink-soft);
+        padding-left: 2em;
+        position: relative;
+      }
+      .howto li::before {
+        counter-increment: step;
+        content: counter(step);
+        position: absolute;
+        left: 0;
+        top: 0.1em;
+        width: 1.45em;
+        height: 1.45em;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-weight: 900;
+        font-size: 0.82rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .howto b { color: var(--ink); }
+
+      /* ---------- Menu cards ---------- */
+      .cards {
+        display: grid;
+        gap: 22px;
+        margin-top: 28px;
+      }
+      @media (min-width: 920px) {
+        .cards { grid-template-columns: 1fr 1fr; align-items: start; }
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .card-head {
+        padding: 20px 20px 16px;
+        border-bottom: 1px dashed var(--line);
+      }
+      .card-title {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .card-num {
+        font-family: var(--font-hand);
+        font-size: 2rem;
+        color: var(--accent);
+        line-height: 1;
+      }
+      .card-target {
+        margin-left: auto;
+        font-weight: 900;
+        font-size: 0.95rem;
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 14px;
+        white-space: nowrap;
+      }
+      .card-target .num { font-family: var(--font-num); }
+
+      .pattern {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 26px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .token { display: flex; flex-direction: column; }
+      .token .code {
+        font-family: var(--font-hand);
+        font-size: 2.1rem;
+        line-height: 1.1;
+      }
+      .token .note {
+        font-size: 0.82rem;
+        color: var(--ink-soft);
+        font-weight: 700;
+      }
+
+      /* ---------- Metronome ---------- */
+      .metro { padding: 18px 20px 22px; }
+
+      .mode-switch {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 4px;
+        gap: 4px;
+        margin-bottom: 18px;
+      }
+      .mode-switch button {
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+        color: var(--ink-soft);
+        font-family: var(--font-body);
+        font-weight: 900;
+        font-size: 0.95rem;
+        min-height: 2.75rem;
+        cursor: pointer;
+        padding: 6px 4px;
+      }
+      .mode-switch button[aria-pressed="true"] {
+        background: var(--surface);
+        color: var(--accent);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      }
+      .mode-switch button small {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+      }
+
+      .display {
+        position: relative;
+        text-align: center;
+        padding: 6px 0 2px;
+      }
+      .bpm-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 8px;
+      }
+      .bpm-value {
+        font-family: var(--font-num);
+        font-size: 4.2rem;
+        font-weight: 700;
+        line-height: 1;
+        min-width: 3ch;
+        font-variant-numeric: tabular-nums;
+      }
+      .bpm-unit { font-weight: 900; color: var(--ink-soft); letter-spacing: 0.1em; }
+      .status {
+        min-height: 1.7em;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--ink-soft);
+        margin-top: 4px;
+      }
+      .status .reached {
+        display: inline-block;
+        background: var(--good-soft);
+        color: var(--good);
+        font-weight: 900;
+        border-radius: 999px;
+        padding: 2px 12px;
+      }
+
+      .countin-overlay {
+        position: absolute;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        background: var(--surface);
+      }
+      .countin-overlay.show { display: flex; }
+      .countin-overlay .ci-label {
+        font-size: 0.85rem;
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        color: var(--ink-soft);
+      }
+      .countin-overlay .ci-num {
+        font-family: var(--font-num);
+        font-size: 4.2rem;
+        font-weight: 700;
+        line-height: 1.05;
+        color: var(--accent);
+      }
+
+      .dots {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        margin: 12px 0 4px;
+      }
+      .dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2px solid var(--line);
+        background: var(--surface-2);
+        transition: background 0.05s linear, border-color 0.05s linear;
+      }
+      .dot.on { background: var(--ink-soft); border-color: var(--ink-soft); }
+      .dot.on.accent { background: var(--accent); border-color: var(--accent); }
+
+      .progress-track {
+        height: 8px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        overflow: hidden;
+        margin: 14px 0 4px;
+        display: none;
+      }
+      .progress-track.show { display: block; }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        border-radius: 999px;
+        transition: width 0.3s ease;
+      }
+      .progress-labels {
+        display: none;
+        justify-content: space-between;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+        font-variant-numeric: tabular-nums;
+      }
+      .progress-labels.show { display: flex; }
+
+      /* Settings */
+      .settings { margin-top: 16px; }
+      .settings[hidden] { display: none; }
+
+      .tempo-control {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .stepper {
+        width: 2.75rem;
+        height: 2.75rem;
+        flex: 0 0 auto;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--surface-2);
+        color: var(--ink);
+        font-size: 1.3rem;
+        font-weight: 900;
+        cursor: pointer;
+        line-height: 1;
+      }
+      .tempo-control input[type="range"] {
+        flex: 1 1 auto;
+        accent-color: var(--accent);
+        min-height: 2.75rem;
+      }
+
+      .auto-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .auto-grid .field.wide { grid-column: 1 / -1; }
+      .field label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 900;
+        color: var(--ink-soft);
+        margin-bottom: 4px;
+      }
+      .field .input-row { display: flex; gap: 8px; }
+      .field input[type="number"] {
+        width: 100%;
+        font-family: var(--font-body);
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--ink);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 6px 10px;
+        min-height: 2.75rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .field select {
+        font-family: var(--font-body);
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--ink);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 6px 8px;
+        min-height: 2.75rem;
+        flex: 0 0 auto;
+      }
+      .field input:disabled, .field select:disabled { opacity: 0.45; }
+      .auto-note {
+        grid-column: 1 / -1;
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+        margin: 0;
+      }
+      .auto-note b { color: var(--accent); }
+
+      .start-btn {
+        width: 100%;
+        margin-top: 18px;
+        min-height: 3.4rem;
+        border: 0;
+        border-radius: 12px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-family: var(--font-body);
+        font-size: 1.15rem;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .start-btn.playing { background: var(--ink); color: var(--bg); }
+      @media (prefers-color-scheme: dark) {
+        .start-btn.playing { background: var(--ink); color: #16140f; }
+      }
+      .start-btn .icon { font-size: 1rem; }
+
+      .beat-pulse { animation: pulse 0.12s ease-out; }
+      @keyframes pulse {
+        0% { transform: scale(1.06); }
+        100% { transform: scale(1); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .beat-pulse { animation: none; }
+        .progress-fill { transition: none; }
+        .dot { transition: none; }
+      }
+
+      footer {
+        margin-top: 34px;
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="intro">
+        <h1>後川の<span class="marker">練習メニュー</span></h1>
+        <p class="lead">テンポ<strong>80</strong>から自動で速くなるメトロノームに合わせて、<strong>片手16分音符</strong>で叩く練習です。無理のない速さから始めて、目標テンポまで少しずつ上げていきましょう。</p>
+
+        <div class="legend" aria-label="記号の見方">
+          <h2>記号の見方</h2>
+          <ul>
+            <li><span class="sym">R</span>右手</li>
+            <li><span class="sym">L</span>左手</li>
+            <li><span class="sym">B</span>両手</li>
+            <li>数字は打数 <span class="ex">（例：R8 ＝ 右手で8打、B16 ＝ 両手で16打）</span></li>
+          </ul>
+        </div>
+
+        <ol class="howto">
+          <li>メニューを選んで、メトロノームのモードを決めます（ふだんは<b>自動テンポアップ</b>）。</li>
+          <li><b>スタート</b>を押すと、開始テンポで<b>4拍のカウントイン</b>が鳴ってから練習が始まります。</li>
+          <li>クリックに合わせて、パターンを繰り返し叩きます。目標テンポに届いたら、その速さをキープして続けます。</li>
+        </ol>
+      </section>
+
+      <section class="cards" id="cards" aria-label="練習メニュー一覧"></section>
+
+      <footer>音が出ます。周りの環境に合わせて音量を調整してください。</footer>
+    </main>
+
+    <script>
+      "use strict";
+
+      var MENUS = [
+        {
+          num: "①",
+          target: 120,
+          tokens: [
+            { code: "R8", note: "右手8打" },
+            { code: "L8", note: "左手8打" }
+          ]
+        },
+        {
+          num: "②",
+          target: 110,
+          tokens: [
+            { code: "R8", note: "右手8打" },
+            { code: "L8", note: "左手8打" },
+            { code: "B16", note: "両手16打" }
+          ]
+        }
+      ];
+
+      var audioCtx = null;
+      function getCtx() {
+        if (!audioCtx) {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended") { audioCtx.resume(); }
+        return audioCtx;
+      }
+
+      function playClick(time, kind) {
+        var ctx = audioCtx;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "square";
+        osc.frequency.value = kind === "countin" ? 1760 : (kind === "accent" ? 1175 : 784);
+        gain.gain.setValueAtTime(0.0001, time);
+        gain.gain.exponentialRampToValueAtTime(kind === "regular" ? 0.18 : 0.28, time + 0.002);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.055);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(time);
+        osc.stop(time + 0.07);
+      }
+
+      var activePlayer = null;
+
+      function Player(cardEl, menu) {
+        this.menu = menu;
+        this.mode = "auto";
+        this.normalTempo = menu.target;
+        this.auto = { start: 80, step: 1, interval: 4, unit: "bars" };
+
+        this.playing = false;
+        this.phase = "countin";
+        this.bpm = this.auto.start;
+        this.beatInBar = 0;
+        this.barCount = 0;
+        this.countInDone = 0;
+        this.nextTime = 0;
+        this.mainStartTime = 0;
+        this.timer = null;
+        this.raf = null;
+        this.queue = [];
+
+        this.el = {
+          bpm: cardEl.querySelector(".bpm-value"),
+          status: cardEl.querySelector(".status"),
+          dots: cardEl.querySelectorAll(".dot"),
+          countin: cardEl.querySelector(".countin-overlay"),
+          ciNum: cardEl.querySelector(".ci-num"),
+          startBtn: cardEl.querySelector(".start-btn"),
+          progressTrack: cardEl.querySelector(".progress-track"),
+          progressFill: cardEl.querySelector(".progress-fill"),
+          progressLabels: cardEl.querySelector(".progress-labels"),
+          progFrom: cardEl.querySelector(".prog-from"),
+          progTo: cardEl.querySelector(".prog-to"),
+          display: cardEl.querySelector(".display"),
+          normalSettings: cardEl.querySelector(".settings-normal"),
+          autoSettings: cardEl.querySelector(".settings-auto"),
+          range: cardEl.querySelector(".tempo-range"),
+          autoInputs: cardEl.querySelectorAll(".settings-auto input, .settings-auto select")
+        };
+        this.bind(cardEl);
+        this.renderSettings();
+        this.updateDisplay();
+      }
+
+      Player.prototype.bind = function (cardEl) {
+        var self = this;
+
+        var modeBtns = cardEl.querySelectorAll(".mode-switch button");
+        modeBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (self.playing) { self.stop(); }
+            self.mode = btn.getAttribute("data-mode");
+            modeBtns.forEach(function (b) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            });
+            self.renderSettings();
+            self.updateDisplay();
+          });
+        });
+
+        this.el.range.addEventListener("input", function () {
+          self.normalTempo = parseInt(self.el.range.value, 10);
+          if (!self.playing && self.mode === "normal") { self.updateDisplay(); }
+          if (self.playing && self.mode === "normal") { self.bpm = self.normalTempo; }
+        });
+        cardEl.querySelector(".tempo-minus").addEventListener("click", function () {
+          self.setNormalTempo(self.normalTempo - 1);
+        });
+        cardEl.querySelector(".tempo-plus").addEventListener("click", function () {
+          self.setNormalTempo(self.normalTempo + 1);
+        });
+
+        cardEl.querySelector(".auto-start").addEventListener("change", function (e) {
+          self.auto.start = clampInt(e.target.value, 40, 200, 80);
+          e.target.value = self.auto.start;
+          self.renderSettings();
+          if (!self.playing) { self.updateDisplay(); }
+        });
+        cardEl.querySelector(".auto-step").addEventListener("change", function (e) {
+          self.auto.step = clampInt(e.target.value, 1, 10, 1);
+          e.target.value = self.auto.step;
+        });
+        cardEl.querySelector(".auto-interval").addEventListener("change", function (e) {
+          self.auto.interval = clampInt(e.target.value, 1, 32, 4);
+          e.target.value = self.auto.interval;
+          self.renderSettings();
+        });
+        cardEl.querySelector(".auto-unit").addEventListener("change", function (e) {
+          self.auto.unit = e.target.value;
+          self.renderSettings();
+        });
+
+        this.el.startBtn.addEventListener("click", function () {
+          if (self.playing) { self.stop(); } else { self.start(); }
+        });
+      };
+
+      Player.prototype.setNormalTempo = function (v) {
+        this.normalTempo = Math.max(40, Math.min(208, v));
+        this.el.range.value = this.normalTempo;
+        if (this.playing && this.mode === "normal") { this.bpm = this.normalTempo; }
+        if (!this.playing && this.mode === "normal") { this.updateDisplay(); }
+      };
+
+      Player.prototype.renderSettings = function () {
+        var isAuto = this.mode === "auto";
+        this.el.normalSettings.hidden = isAuto;
+        this.el.autoSettings.hidden = !isAuto;
+        this.el.progressTrack.classList.toggle("show", isAuto);
+        this.el.progressLabels.classList.toggle("show", isAuto);
+        if (isAuto) {
+          this.el.progFrom.textContent = "♩=" + this.auto.start;
+          this.el.progTo.textContent = "目標 ♩=" + this.menu.target;
+          this.updateProgress();
+        }
+      };
+
+      Player.prototype.updateProgress = function () {
+        var start = this.auto.start, target = this.menu.target;
+        var pct = target > start ? ((this.bpm - start) / (target - start)) * 100 : 100;
+        pct = Math.max(0, Math.min(100, pct));
+        this.el.progressFill.style.width = pct + "%";
+      };
+
+      Player.prototype.updateDisplay = function () {
+        var shown = this.playing ? this.bpm
+          : (this.mode === "auto" ? this.auto.start : this.normalTempo);
+        this.el.bpm.textContent = shown;
+        if (!this.playing) {
+          this.el.status.textContent = this.mode === "auto"
+            ? "♩=" + this.auto.start + " からスタートし、自動で ♩=" + this.menu.target + " まで上がります"
+            : "固定テンポで鳴ります";
+          this.setDots(-1);
+        }
+        if (this.mode === "auto") { this.updateProgress(); }
+      };
+
+      Player.prototype.setDots = function (activeIdx, isAccent) {
+        this.el.dots.forEach(function (d, i) {
+          d.classList.toggle("on", i === activeIdx);
+          d.classList.toggle("accent", i === activeIdx && !!isAccent);
+        });
+      };
+
+      Player.prototype.start = function () {
+        if (activePlayer && activePlayer !== this) { activePlayer.stop(); }
+        var ctx = getCtx();
+        this.playing = true;
+        activePlayer = this;
+        this.phase = "countin";
+        this.countInDone = 0;
+        this.beatInBar = 0;
+        this.barCount = 0;
+        this.queue = [];
+        this.bpm = this.mode === "auto" ? this.auto.start : this.normalTempo;
+        this.nextTime = ctx.currentTime + 0.08;
+
+        this.el.startBtn.classList.add("playing");
+        this.el.startBtn.innerHTML = '<span class="icon">■</span> ストップ';
+        this.el.autoInputs.forEach(function (i) { i.disabled = true; });
+        this.el.status.textContent = "カウントイン…";
+        this.el.countin.classList.add("show");
+        this.el.ciNum.textContent = "4";
+        this.updateProgress();
+
+        var self = this;
+        this.timer = setInterval(function () { self.scheduler(); }, 25);
+        this.scheduler();
+        this.draw();
+      };
+
+      Player.prototype.scheduler = function () {
+        var ctx = audioCtx;
+        while (this.nextTime < ctx.currentTime + 0.12) {
+          var t = this.nextTime;
+          var beatInfo;
+          if (this.phase === "countin") {
+            playClick(t, "countin");
+            beatInfo = { time: t, phase: "countin", remaining: 4 - this.countInDone, bpm: this.bpm };
+            this.countInDone++;
+            if (this.countInDone >= 4) {
+              this.phase = "main";
+              this.beatInBar = 0;
+              this.barCount = 0;
+              this.mainStartTime = t + 60 / this.bpm;
+            }
+          } else {
+            var isAccent = this.beatInBar === 0;
+            playClick(t, isAccent ? "accent" : "regular");
+            beatInfo = { time: t, phase: "main", beat: this.beatInBar, bpm: this.bpm, bar: this.barCount };
+            this.beatInBar++;
+            if (this.beatInBar >= 4) {
+              this.beatInBar = 0;
+              this.barCount++;
+            }
+            if (this.mode === "auto") { this.applyAutoTempo(t); }
+          }
+          this.queue.push(beatInfo);
+          this.nextTime = t + 60 / this.bpm;
+        }
+      };
+
+      Player.prototype.applyAutoTempo = function (beatTime) {
+        var a = this.auto, target = this.menu.target;
+        var steps;
+        if (a.unit === "bars") {
+          steps = Math.floor(this.barCount / a.interval);
+        } else {
+          var elapsed = beatTime - this.mainStartTime;
+          steps = elapsed > 0 ? Math.floor(elapsed / a.interval) : 0;
+        }
+        this.bpm = Math.min(target, a.start + steps * a.step);
+      };
+
+      Player.prototype.draw = function () {
+        if (!this.playing) { return; }
+        var now = audioCtx.currentTime;
+        var self = this;
+        while (this.queue.length && this.queue[0].time <= now) {
+          var b = this.queue.shift();
+          this.el.bpm.textContent = b.bpm;
+          if (b.phase === "countin") {
+            this.el.countin.classList.add("show");
+            this.el.ciNum.textContent = b.remaining;
+            this.setDots(-1);
+          } else {
+            this.el.countin.classList.remove("show");
+            this.setDots(b.beat, b.beat === 0);
+            if (this.mode === "auto") {
+              this.updateProgressFrom(b.bpm);
+              if (b.bpm >= this.menu.target) {
+                this.el.status.innerHTML = '<span class="reached">目標到達！ ♩=' + this.menu.target + ' をキープ</span>';
+              } else {
+                this.el.status.textContent = "テンポアップ中… あと " + (this.menu.target - b.bpm) + " BPM";
+              }
+            } else {
+              this.el.status.textContent = "練習中";
+            }
+          }
+          this.el.display.classList.remove("beat-pulse");
+          void this.el.display.offsetWidth;
+          this.el.display.classList.add("beat-pulse");
+        }
+        this.raf = requestAnimationFrame(function () { self.draw(); });
+      };
+
+      Player.prototype.updateProgressFrom = function (bpm) {
+        var start = this.auto.start, target = this.menu.target;
+        var pct = target > start ? ((bpm - start) / (target - start)) * 100 : 100;
+        this.el.progressFill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+      };
+
+      Player.prototype.stop = function () {
+        this.playing = false;
+        if (activePlayer === this) { activePlayer = null; }
+        if (this.timer) { clearInterval(this.timer); this.timer = null; }
+        if (this.raf) { cancelAnimationFrame(this.raf); this.raf = null; }
+        this.queue = [];
+        this.el.startBtn.classList.remove("playing");
+        this.el.startBtn.innerHTML = '<span class="icon">▶</span> スタート';
+        this.el.autoInputs.forEach(function (i) { i.disabled = false; });
+        this.el.countin.classList.remove("show");
+        this.setDots(-1);
+        this.updateDisplay();
+      };
+
+      function clampInt(v, min, max, fallback) {
+        var n = parseInt(v, 10);
+        if (isNaN(n)) { return fallback; }
+        return Math.max(min, Math.min(max, n));
+      }
+
+      function buildCard(menu) {
+        var tokensHtml = menu.tokens.map(function (t) {
+          return '<li class="token"><span class="code">' + t.code + '</span>' +
+                 '<span class="note">（' + t.note + '）</span></li>';
+        }).join("");
+
+        var card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML =
+          '<div class="card-head">' +
+            '<div class="card-title">' +
+              '<span class="card-num">' + menu.num + '</span>' +
+              '<span class="card-target">目標 <span class="num">♩=' + menu.target + '</span></span>' +
+            '</div>' +
+            '<ul class="pattern">' + tokensHtml + '</ul>' +
+          '</div>' +
+          '<div class="metro">' +
+            '<div class="mode-switch" role="group" aria-label="メトロノームのモード">' +
+              '<button type="button" data-mode="auto" aria-pressed="true">自動テンポアップ<small>♩=80から少しずつ速く</small></button>' +
+              '<button type="button" data-mode="normal" aria-pressed="false">通常<small>固定テンポ</small></button>' +
+            '</div>' +
+            '<div class="display">' +
+              '<div class="bpm-row"><span class="bpm-value">80</span><span class="bpm-unit">BPM</span></div>' +
+              '<div class="status" aria-live="polite"></div>' +
+              '<div class="countin-overlay"><span class="ci-label">カウントイン</span><span class="ci-num">4</span></div>' +
+            '</div>' +
+            '<div class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>' +
+            '<div class="progress-track"><div class="progress-fill"></div></div>' +
+            '<div class="progress-labels"><span class="prog-from"></span><span class="prog-to"></span></div>' +
+
+            '<div class="settings settings-normal" hidden>' +
+              '<div class="tempo-control">' +
+                '<button type="button" class="stepper tempo-minus" aria-label="テンポを下げる">−</button>' +
+                '<input type="range" class="tempo-range" min="40" max="208" step="1" value="' + menu.target + '" aria-label="テンポ" />' +
+                '<button type="button" class="stepper tempo-plus" aria-label="テンポを上げる">＋</button>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="settings settings-auto">' +
+              '<div class="auto-grid">' +
+                '<div class="field">' +
+                  '<label>開始テンポ（♩）</label>' +
+                  '<input type="number" class="auto-start" min="40" max="200" step="1" value="80" inputmode="numeric" />' +
+                '</div>' +
+                '<div class="field">' +
+                  '<label>上がり幅（BPM）</label>' +
+                  '<input type="number" class="auto-step" min="1" max="10" step="1" value="1" inputmode="numeric" />' +
+                '</div>' +
+                '<div class="field wide">' +
+                  '<label>テンポが上がる間隔</label>' +
+                  '<div class="input-row">' +
+                    '<input type="number" class="auto-interval" min="1" max="32" step="1" value="4" inputmode="numeric" />' +
+                    '<select class="auto-unit" aria-label="間隔の単位">' +
+                      '<option value="bars" selected>小節ごと</option>' +
+                      '<option value="seconds">秒ごと</option>' +
+                    '</select>' +
+                  '</div>' +
+                '</div>' +
+                '<p class="auto-note">目標の <b>♩=' + menu.target + '</b> に届いたら、そのテンポをキープします。</p>' +
+              '</div>' +
+            '</div>' +
+
+            '<button type="button" class="start-btn"><span class="icon">▶</span> スタート</button>' +
+          '</div>';
+        return card;
+      }
+
+      var container = document.getElementById("cards");
+      MENUS.forEach(function (menu) {
+        var card = buildCard(menu);
+        container.appendChild(card);
+        new Player(card, menu);
+      });
+    </script>
+  </body>
+</html>
