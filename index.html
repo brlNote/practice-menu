@@ -582,7 +582,7 @@
             { label: "2小節目（ダブル）", sticking: "RRLL RRLL RRLL RRLL" }
           ]
         }
-      ];
+      , { num: "④", title: "Grid Permutation 16", target: 200, auto: { start: 80, step: 40, interval: 12 }, tokens: [ { code: "16・16・8", note: "16分・16分・8分" }, { code: "8・16・16", note: "8分・16分・16分" }, { code: "16・8・16", note: "16分・8分・16分" }, { code: "休符+16分", note: "休符＋16分音符" } ] }, ];
 
       var audioCtx = null;
       function getCtx() {
@@ -616,7 +616,7 @@
         this.mode = "auto";
         this.maxTempo = Math.max(208, menu.target);
         this.normalTempo = menu.target;
-        this.auto = { start: 80, step: 1, interval: 4, unit: "bars" };
+        this.auto = Object.assign({ start: 80, step: 1, interval: 4, unit: "bars" }, menu.auto || {});
 
         this.playing = false;
         this.phase = "countin";
@@ -688,7 +688,7 @@
           if (!self.playing) { self.updateDisplay(); }
         });
         cardEl.querySelector(".auto-step").addEventListener("change", function (e) {
-          self.auto.step = clampInt(e.target.value, 1, 10, 1);
+          self.auto.step = clampInt(e.target.value, 1, 100, 1);
           e.target.value = self.auto.step;
         });
         cardEl.querySelector(".auto-interval").addEventListener("change", function (e) {
@@ -882,7 +882,7 @@
       }
 
       function buildCard(menu) {
-        var patternHtml;
+        var auto = menu.auto || {}; var autoStart = auto.start || 80; var autoStep = auto.step || 1; var autoInterval = auto.interval || 4; var autoUnit = auto.unit || "bars"; var patternHtml;
         if (menu.bars) {
           var barsHtml = menu.bars.map(function (b) {
             return '<li><span class="bar-label">' + b.label + '</span>' +
@@ -936,19 +936,19 @@
               '<div class="auto-grid">' +
                 '<div class="field">' +
                   '<label>開始テンポ（♩）</label>' +
-                  '<input type="number" class="auto-start" min="40" max="200" step="1" value="80" inputmode="numeric" />' +
+                  '<input type="number" class="auto-start" min="40" max="200" step="1" value="' + autoStart + '" inputmode="numeric" />' +
                 '</div>' +
                 '<div class="field">' +
                   '<label>上がり幅（BPM）</label>' +
-                  '<input type="number" class="auto-step" min="1" max="10" step="1" value="1" inputmode="numeric" />' +
+                  '<input type="number" class="auto-step" min="1" max="100" step="1" value="' + autoStep + '" inputmode="numeric" />' +
                 '</div>' +
                 '<div class="field wide">' +
                   '<label>テンポが上がる間隔</label>' +
                   '<div class="input-row">' +
-                    '<input type="number" class="auto-interval" min="1" max="32" step="1" value="4" inputmode="numeric" />' +
+                    '<input type="number" class="auto-interval" min="1" max="32" step="1" value="' + autoInterval + '" inputmode="numeric" />' +
                     '<select class="auto-unit" aria-label="間隔の単位">' +
-                      '<option value="bars" selected>小節ごと</option>' +
-                      '<option value="seconds">秒ごと</option>' +
+                      '<option value="bars"' + (autoUnit === "bars" ? " selected" : "") + '>小節ごと</option>' +
+                      '<option value="seconds"' + (autoUnit === "seconds" ? " selected" : "") + '>秒ごと</option>' +
                     '</select>' +
                   '</div>' +
                 '</div>' +
