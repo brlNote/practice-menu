@@ -616,7 +616,7 @@
         this.mode = "auto";
         this.maxTempo = Math.max(208, menu.target);
         this.normalTempo = menu.target;
-        this.auto = Object.assign({ start: 80, step: 1, interval: 4, unit: "bars" }, menu.auto || {});
+        this.auto = Object.assign({ start: 80, step: 1, interval: 1, unit: "bars" }, menu.auto || {});
 
         this.playing = false;
         this.phase = "countin";
@@ -692,7 +692,7 @@
           e.target.value = self.auto.step;
         });
         cardEl.querySelector(".auto-interval").addEventListener("change", function (e) {
-          self.auto.interval = clampInt(e.target.value, 1, 32, 4);
+          self.auto.interval = clampInt(e.target.value, 1, 32, 1);
           e.target.value = self.auto.interval;
           self.renderSettings();
         });
@@ -807,7 +807,7 @@
             if (this.mode === "auto") { this.applyAutoTempo(t); }
           }
           this.queue.push(beatInfo);
-          this.nextTime = t + 60 / this.bpm;
+          this.nextTime = t + 60 / beatInfo.bpm;
         }
       };
 
@@ -882,7 +882,7 @@
       }
 
       function buildCard(menu) {
-        var auto = menu.auto || {}; var autoStart = auto.start || 80; var autoStep = auto.step || 1; var autoInterval = auto.interval || 4; var autoUnit = auto.unit || "bars"; var patternHtml;
+        var auto = menu.auto || {}; var autoStart = auto.start || 80; var autoStep = auto.step || 1; var autoInterval = auto.interval || 1; var autoUnit = auto.unit || "bars"; var patternHtml;
         if (menu.bars) {
           var barsHtml = menu.bars.map(function (b) {
             return '<li><span class="bar-label">' + b.label + '</span>' +
